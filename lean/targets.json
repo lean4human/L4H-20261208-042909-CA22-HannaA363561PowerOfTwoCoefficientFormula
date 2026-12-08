@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042909-CA22-HannaA363561PowerOfTwoCoefficientFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(c=\\sqrt{2}\\) be the positive real square root of \\(2\\), viewed as a complex number. For \\(m\\in\\mathbb{N}\\), let \\(a(m)\\) be the coefficient of \\(x^m\\) in the bilateral formal generating series\n\\[\nA(x)=\\sum_{j\\in\\mathbb{Z}} x^j(c+x^j)^{2j}.\n\\]\nIs it true that for every integer \\(n>0\\),\n\\[\na(2^n)=2^{\\,2^n}?\n\\]",
+          "title": "Hanna's A363561 power-of-two coefficient formula",
+          "value": "This identity evaluates the coefficients at every positive power of two. Each equals the coefficient contributed by the positive-index summand of the same degree after cancellation between other positive and negative summands."
+        },
+        "zh": {
+          "statement": "设 \\(c=\\sqrt{2}\\) 为 \\(2\\) 的正实平方根，并将其视为复数。对 \\(m\\in\\mathbb{N}\\)，记 \\(a(m)\\) 为双边形式生成级数\n\\[\nA(x)=\\sum_{j\\in\\mathbb{Z}} x^j(c+x^j)^{2j}\n\\]\n的 \\(x^m\\) 系数。对每个正整数 \\(n\\)，是否都有\n\\[\na(2^n)=2^{\\,2^n}\n\\]\n成立？",
+          "title": "Hanna 的 A363561 数列在 2 的幂下标处的系数公式",
+          "value": "这条恒等式给出下标为 2 的正整数次幂的所有系数。其余正、负下标项的贡献相消，留下下标等于该次数的正下标项所贡献的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363561, NAME (%N), FORMULA (%F) (1.a), and “a(2^n) = 2^(2^n) for n > 0 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A363561 revision 3 on 1 August 2023. The written divisor-pairing solution is in TrureTuring issue #18663, Statement and settlement, posted by ElonSG and credited there to the TrureTuring orchestrator (Claude Code, Opus 5.5). TrureTuring PR #20289 records the Codex CLI formalization and Loning's Lean proof deposit.",
+        "revision": "3213429c02a15f619ebbb5e13d17bebd145769c4",
+        "sha256": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb"
+      },
+      "state": "preparing",
+      "target_digest": "36234aa29324f8d92b7f4fb9853df47adaa0fe81a85359ab20f921e8a1f0d886"
+    }
+  }
 }
