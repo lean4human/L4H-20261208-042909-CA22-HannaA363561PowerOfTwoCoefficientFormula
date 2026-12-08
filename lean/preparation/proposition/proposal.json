@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(c=\\sqrt{2}\\) be the positive real square root of \\(2\\), viewed as a complex number.",
+      "id": "parameter",
+      "lean_fragment": "let c : ℂ := (Real.sqrt 2 : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(j\\geq 0\\), expand the summand as a polynomial, taking the \\(j=0\\) term to be \\(1\\).",
+      "id": "positive-terms",
+      "lean_fragment": "    (∑ j ∈ Finset.range (m + 1),\n      coeff m ((X : ℂ⟦X⟧) ^ j * (C c + X ^ j) ^ (2 * j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^{2k^2-k}\\big((1+c x^k)^{2k}\\big)^{-1}",
+      "id": "negative-terms",
+      "lean_fragment": "    ∑ k ∈ Finset.Icc 1 m,\n      coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) * ((1 + C c * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the coefficient of \\(x^m\\), it therefore suffices to sum over \\(0\\leq j\\leq m\\) and \\(1\\leq k\\leq m\\).",
+      "id": "finite-coefficient",
+      "lean_fragment": "let a (m : ℕ) : ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer \\(n>0\\),",
+      "id": "dyadic-claim",
+      "lean_fragment": "∀ n : ℕ, 0 < n → a (2 ^ n) = (2 : ℂ) ^ (2 ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3213429c02a15f619ebbb5e13d17bebd145769c4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the bilateral series coefficientwise through the two finite sums, fixes c=√2, and retains the full positive-integer range and exact dyadic equality.",
+      "credit": "Paul D. Hanna, OEIS A363561 revision 3, 1 August 2023 19:44:51 EDT, FORMULA (1.a) and the explicit power-of-two conjecture. Revision 17 is preserved in oeis/oeisdata e7d0073e1821c22d958e90d1f90e08005a00efd6. The written proof is credited to the TrureTuring Claude Code orchestrator (issue #18663, posted by ElonSG), with the Lean deposit in PR #20289 and Loning commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2.",
+      "motivation": "Determine the coefficients of the A363561 bilateral generating function at every positive power of two.",
+      "statement": "Let \\(c=\\sqrt{2}\\) be the positive real square root of \\(2\\), viewed as a complex number. For \\(m\\in\\mathbb{N}\\), let \\(a(m)\\) be the coefficient of \\(x^m\\) in the bilateral formal generating series\n\\[\nA(x)=\\sum_{j\\in\\mathbb{Z}} x^j(c+x^j)^{2j}.\n\\]\nIs it true that for every integer \\(n>0\\),\n\\[\na(2^n)=2^{\\,2^n}?\n\\]",
+      "title": "Hanna's A363561 power-of-two coefficient formula"
+    },
+    "zh": {
+      "contribution": "冻结目标通过两侧有限系数和刻画双边形式级数，固定参数 c=√2，保留原猜想的完整正整数范围与等式。",
+      "credit": "Paul D. Hanna 于 2023 年 8 月 1 日第 3 版 OEIS A363561 公式字段提出猜想。原文第 17 版可在固定 OEIS 数据提交 e7d0073e1821c22d958e90d1f90e08005a00efd6 核对。后续书面证明由 TrureTuring Claude Code 编排者给出，ElonSG 发布在 #18663，PR #20289 记录 Codex CLI 形式化，Loning 在 4ed81786a40baffd285ff1aceb0664bf9eca54f2 提交 Lean 证明。",
+      "motivation": "确定 A363561 双边生成函数在 2 的每个正整数次幂下标处的系数。",
+      "statement": "设 \\(c=\\sqrt{2}\\) 为 \\(2\\) 的正实平方根，并将其视为复数。对 \\(m\\in\\mathbb{N}\\)，记 \\(a(m)\\) 为双边形式生成级数\n\\[\nA(x)=\\sum_{j\\in\\mathbb{Z}} x^j(c+x^j)^{2j}\n\\]\n的 \\(x^m\\) 系数。对每个正整数 \\(n\\)，是否都有\n\\[\na(2^n)=2^{\\,2^n}\n\\]\n成立？",
+      "title": "Hanna 的 A363561 数列在 2 的幂下标处的系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042909-CA22-HannaA363561PowerOfTwoCoefficientFormula",
+  "review_scope": {
+    "boundary_cases": "At m=0 the coefficient is 1. At m=1 a(1)=3, and n=0 is excluded. At n=1 a(2)=4. At degree 2^n with n>0 the unpaired negative term at k=2^n vanishes.",
+    "correspondence": {
+      "conclusion": "The coefficients at degree 2^n equal 2^(2^n) for all n>0.",
+      "correspondence": "The original request, both translations, frozen source manuscript, preparation Target.lean, and formal Target.lean retain these definitions, ranges and equality. The formal and preparation files match the original request bytewise.",
+      "definitions": "The finite coefficient sums encode the whole bilateral formal series by factoring the negative-index summands and using their minimum possible degrees.",
+      "hypotheses": "c is the positive square root √2, m is a nonnegative coefficient index and n is a positive integer.",
+      "reviewer": "site-review-_VvrCC7pwiM0MjQA77ihfyH5D2sAcKuG9ueD1ru8vmY",
+      "scope": "The first of the two A363561 conjectures, exactly. The prime-index formula and six other Hanna sibling conjectures differ by parameter or index domain.",
+      "source_statement": "OEIS A363561 NAME and FORMULA (1.a) define the generating function, and FORMULA contains the exact conjecture “a(2^n) = 2^(2^n) for n > 0 (conjecture).”"
+    },
+    "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+    "domains": "Coefficient degree m and positive exponent n are natural numbers. The bilateral index ranges over integers as represented by the nonnegative index j and negative index -k with k≥1. The coefficients lie in ℂ.",
+    "nonvacuity": "The inverse exists because its denominator has constant coefficient 1. The finite sums define coefficients at every degree. The premise has witnesses starting at n=1.",
+    "preparer": "site-publication-3213429c02a15f619ebbb5e13d17bebd145769c4",
+    "reviewer": "site-review-_VvrCC7pwiM0MjQA77ihfyH5D2sAcKuG9ueD1ru8vmY",
+    "source_sha256": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb",
+    "target_digest": "36234aa29324f8d92b7f4fb9853df47adaa0fe81a85359ab20f921e8a1f0d886"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363561, NAME (%N), FORMULA (%F) (1.a), and “a(2^n) = 2^(2^n) for n > 0 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A363561 revision 3 on 1 August 2023. The written divisor-pairing solution is in TrureTuring issue #18663, Statement and settlement, posted by ElonSG and credited there to the TrureTuring orchestrator (Claude Code, Opus 5.5). TrureTuring PR #20289 records the Codex CLI formalization and Loning's Lean proof deposit.",
+    "revision": "3213429c02a15f619ebbb5e13d17bebd145769c4",
+    "sha256": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb"
+  },
+  "source_digest": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb",
+  "sources": {
+    "README.md": {
+      "sha256": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let c : ℂ := (Real.sqrt 2 : ℂ)\n  let a (m : ℕ) : ℂ :=\n    (∑ j ∈ Finset.range (m + 1),\n      coeff m ((X : ℂ⟦X⟧) ^ j * (C c + X ^ j) ^ (2 * j))) +\n    ∑ k ∈ Finset.Icc 1 m,\n      coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) * ((1 + C c * X ^ k) ^ (2 * k))⁻¹)\n  ∀ n : ℕ, 0 < n → a (2 ^ n) = (2 : ℂ) ^ (2 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "36234aa29324f8d92b7f4fb9853df47adaa0fe81a85359ab20f921e8a1f0d886"
+  },
+  "target_id": "proposition"
+}

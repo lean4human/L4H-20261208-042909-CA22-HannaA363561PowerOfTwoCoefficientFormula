@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The square root is positive and squares to 2.",
+      "clause": "parameter",
+      "conclusion": "All coefficient values and the right side of the conjecture are compared in ℂ.",
+      "definitions": "Real.sqrt 2 in ℝ is embedded in ℂ by the coercion. This is the usual positive square root in the OEIS name.",
+      "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+      "hypotheses": "No free choice or additional condition on c is required.",
+      "nonvacuity": "The parameter exists in ℝ and ℂ.",
+      "quantifiers": "The parameter is fixed for every coefficient and every positive exponent.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A363561 revision 3, 1 August 2023 19:44:51 EDT, FORMULA (1.a) and the explicit power-of-two conjecture. Revision 17 is preserved in oeis/oeisdata e7d0073e1821c22d958e90d1f90e08005a00efd6. The written proof is credited to the TrureTuring Claude Code orchestrator (issue #18663, posted by ElonSG), with the Lean deposit in PR #20289 and Loning commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the summand is 1. When m=0 the included j=0 coefficient equals 1.",
+      "clause": "positive-terms",
+      "conclusion": "Finite sum over Finset.range (m+1) gives exactly all nonnegative-index contributions at degree m.",
+      "definitions": "The power-series coefficient of X^j(C c + X^j)^(2j) is the positive side of the original bilateral expression. C embeds complex constants.",
+      "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+      "hypotheses": "j≥0 makes the exponent 2j a natural power. Degrees below j have coefficient zero.",
+      "nonvacuity": "There is always at least the j=0 term, and j=m contributes c^(2m) when m>0.",
+      "quantifiers": "For each m∈ℕ all nonnegative j≤m are included.",
+      "scope_and_credit": "This is the nonnegative half of FORMULA (1.a), with the source offset 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the interval is empty. For k=1 the least degree is 1. For k=m≥2, the least degree 2m²-m exceeds m and its coefficient vanishes.",
+      "clause": "negative-terms",
+      "conclusion": "The finite negative side computes all negative-index contributions of the original series at degree m.",
+      "definitions": "Factoring c+x^(-k)=x^(-k)(1+c x^k) yields x^(2k²-k)((1+c x^k)^(2k))⁻¹. The inverse exists in ℂ[[x]] since the constant coefficient equals 1.",
+      "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+      "hypotheses": "k≥1 ensures 2k²-k≥k and natural subtraction agrees with the integer exponent. Terms with k>m cannot contribute at degree m.",
+      "nonvacuity": "At m=1, k=1 contributes 1. At m=2 the k=1 contribution is -2c and cancels the j=1 contribution 2c.",
+      "quantifiers": "For each m∈ℕ the negative indices j=-k are represented by all natural k from 1 through m.",
+      "scope_and_credit": "This is the negative half of FORMULA (1.a) and agrees with its reindexing in FORMULA (2.b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the value is 1. For m=1 it is c²+1=3. For m=2 positive and negative lower terms cancel and the coefficient is c⁴=4, in agreement with the OEIS data.",
+      "clause": "finite-coefficient",
+      "conclusion": "The Lean let-bound function a is exactly the coefficient function of the source generating series.",
+      "definitions": "The coefficient is the sum of the nonnegative and negative finite contributions detailed above. Minimum possible degrees go to infinity in both tails, so the formal coefficient is well-defined.",
+      "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+      "hypotheses": "The polynomial and inverse power-series expansions are uniquely determined, with no analytic convergence condition.",
+      "nonvacuity": "These coefficients are determined for all m by the two finite sums.",
+      "quantifiers": "Every nonnegative coefficient degree m is permitted.",
+      "scope_and_credit": "The source NAME, FORMULA (1.a) and offset 0 establish the sequence independently of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible n is 1, where a(2)=4. n=0 is excluded by the source and would give a(1)=3 rather than 2.",
+      "clause": "dyadic-claim",
+      "conclusion": "The affirmative proposition is a(2^n)=2^(2^n) for every n>0, and the fixed source wording asks exactly whether this holds.",
+      "definitions": "The left side uses the full coefficient of degree 2^n. The right side is the complex cast of the integer 2 raised to the natural exponent 2^n.",
+      "dependencies": "The target uses Mathlib.Analysis.Complex.Basic and Mathlib.RingTheory.PowerSeries.Inverse. The checked proof imports the pinned TrureTuring modules OeisA363558PowerOfTwo and OeisA363561PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 compiles the frozen target and proof. The upstream claim is definitionally equal to the complete target.",
+      "hypotheses": "The sole bound 0<n matches the source. There are no extra primality, parameter or convergence assumptions.",
+      "nonvacuity": "n=1 satisfies the premise, and all further positive natural n are included.",
+      "quantifiers": "Every positive integer n is represented uniquely by a natural n satisfying 0<n.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A363561 revision 3, 1 August 2023 19:44:51 EDT, FORMULA (1.a) and the explicit power-of-two conjecture. Revision 17 is preserved in oeis/oeisdata e7d0073e1821c22d958e90d1f90e08005a00efd6. The written proof is credited to the TrureTuring Claude Code orchestrator (issue #18663, posted by ElonSG), with the Lean deposit in PR #20289 and Loning commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2. The separate prime-index conjecture a(p)=p·2^((p−1)/2)+2^p for primes p>3 belongs to another numbered target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98d9bd2d1d71b0757a79c9a5548368d22db679ff52e2a34476f5bb66797ca530",
+  "repository": "lean4human/L4H-20261208-042909-CA22-HannaA363561PowerOfTwoCoefficientFormula",
+  "reviewer_operation": "site-review-_VvrCC7pwiM0MjQA77ihfyH5D2sAcKuG9ueD1ru8vmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The live OEIS original entry and revision history, fixed OEIS mirror revision 17, fixed TrureTuring dossier and Blueprint, and actual Lean declarations agree. Revision 3 adds the defining formula and both conjectures under Hanna’s name. The registered conjecture is the first of the two, with the original parameter and unrestricted positive n. The algebraic rewrite of negative summands and the degree bounds justify the finite coefficient definition in full. The related entries A363558, A363559, A363569 and the second A363561 conjecture are separately identified in the batch. Independent compilation of the official frozen target and pinned proof verifies the full affirmative claim, with only propext, Classical.choice, and Quot.sound. The source was an open conjecture in revision 3 and remains worded as a conjecture in revision 17.",
+  "source_digest": "0d895c5d22ae6df2b9b3ad6140ea3e9140c9d5916b0141fd65b75491c1dd27cb",
+  "target_id": "proposition"
+}
